@@ -5,6 +5,8 @@ import com.orangehrm.pages.AppPage;
 import com.orangehrm.pages.EmployeeListPage;
 import com.orangehrm.pages.LoginPage;
 import com.orangehrm.pages.PersonalDetailsPage;
+import com.orangehrm.pages.DirectoryPage;
+import com.orangehrm.pages.LeaveListPage;
 import com.orangehrm.pages.UsersPage;
 import org.openqa.selenium.WebDriver;
 
@@ -21,6 +23,8 @@ public class ScenarioContext {
     private AddEmployeePage addEmployee;
     private PersonalDetailsPage personalDetails;
     private UsersPage users;
+    private DirectoryPage directory;
+    private LeaveListPage leaveList;
 
     /** The employee created in this scenario, if any. */
     private String newEmployeeId;
@@ -86,6 +90,24 @@ public class ScenarioContext {
     public void setUsers(UsersPage users) {
         this.users = users;
         this.app = users;
+    }
+
+    public DirectoryPage directory() {
+        return require(directory, "The directory is not open");
+    }
+
+    public void setDirectory(DirectoryPage directory) {
+        this.directory = directory;
+        this.app = directory;
+    }
+
+    public LeaveListPage leaveList() {
+        return require(leaveList, "The leave list is not open");
+    }
+
+    public void setLeaveList(LeaveListPage leaveList) {
+        this.leaveList = leaveList;
+        this.app = leaveList;
     }
 
     public String newEmployeeId() {

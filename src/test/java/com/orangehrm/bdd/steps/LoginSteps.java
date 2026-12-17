@@ -4,6 +4,9 @@ import com.orangehrm.bdd.context.ScenarioContext;
 import com.orangehrm.config.ConfigReader;
 import com.orangehrm.pages.EmployeeListPage;
 import com.orangehrm.pages.LoginPage;
+import com.orangehrm.pages.DirectoryPage;
+import com.orangehrm.pages.PersonalDetailsPage;
+import com.orangehrm.pages.DashboardPage;
 import com.orangehrm.pages.UsersPage;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -49,6 +52,9 @@ public class LoginSteps {
         switch (module) {
             case "PIM" -> ctx.setEmployees(new EmployeeListPage(ctx.driver()).waitForLoad());
             case "Admin" -> ctx.setUsers(new UsersPage(ctx.driver()).waitForLoad());
+            case "Directory" -> ctx.setDirectory(new DirectoryPage(ctx.driver()).waitForLoad());
+            case "My Info" -> ctx.setPersonalDetails(new PersonalDetailsPage(ctx.driver()).waitForLoad());
+            case "Dashboard" -> ctx.setApp(new DashboardPage(ctx.driver()).waitForLoad());
             default -> throw new IllegalArgumentException("No page object for module " + module);
         }
     }
