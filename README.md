@@ -25,7 +25,7 @@ Notes on the app:
 - OrangeHRM inputs have no ids; filter inputs are located under their label text.
 - The demo can be slow, so waits are 30 seconds and list screens wait for the loading spinner to go.
 
-## Features and scenarios (17)
+## Features and scenarios (24)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -46,6 +46,13 @@ Notes on the app:
 | dashboard | The Leave List shortcut opens the leave list |
 | dashboard | The directory lists employees as cards |
 | dashboard | My Info opens the signed-in user's personal details |
+| user-menu (`@usermenu`) | The user menu offers four actions |
+| user-menu | About shows the company and version details |
+| user-menu | Support points to the help e-mail address |
+| user-menu | Change Password opens the form for the signed-in user |
+| user-menu | A confirmation that differs from the new password is flagged |
+| user-menu | Searching the main menu narrows it to the matching modules |
+| user-menu | Maintenance asks for the administrator password again |
 
 ## Running
 
