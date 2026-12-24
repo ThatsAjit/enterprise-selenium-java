@@ -28,7 +28,11 @@ public class UserMenuPage extends BasePage {
 
     public UserMenuPage openUserMenu() {
         click(USER_TAB);
-        waitForAll(USER_LINKS);
+        // The menu fades in: its links exist at once but have no visible text until the fade ends.
+        waitUntil(d -> {
+            List<WebElement> links = d.findElements(USER_LINKS);
+            return !links.isEmpty() && links.stream().allMatch(e -> e.isDisplayed() && !e.getText().isBlank());
+        });
         return this;
     }
 
